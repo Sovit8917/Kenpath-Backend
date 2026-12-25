@@ -9,11 +9,11 @@ const notFound = () => new AppError(404, 'Reading not found.');
 function createReadingService(prisma) {
   async function assertSlotFree(userId, date, slot, excludeId) {
     const where = { userId, date, ...(excludeId && { id: { not: excludeId } }) };
-    if ((await prisma.glucoseReading.count({ where })) >= MAX_PER_DAY) {
-      throw new AppError(409, 'You can add only 4 readings per day.');
-    }
     if (await prisma.glucoseReading.findFirst({ where: { ...where, slot } })) {
       throw duplicate(slot);
+    }
+    if ((await prisma.glucoseReading.count({ where })) >= MAX_PER_DAY) {
+      throw new AppError(409, 'You can add only 4 readings per day.');
     }
   }
 

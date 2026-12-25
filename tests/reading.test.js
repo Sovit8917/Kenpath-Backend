@@ -80,7 +80,9 @@ test('one per slot and four per day', async () => {
   for (const slot of ['MORNING_FASTING', 'AFTER_BREAKFAST', 'AFTER_DINNER']) {
     assert.equal((await call('POST', '', { ...reading, slot })).status, 201);
   }
-  assert.equal((await call('POST', '', reading)).message, 'You can add only 4 readings per day.');
+  const duplicateWhenFull = await call('POST', '', reading);
+  assert.equal(duplicateWhenFull.status, 409);
+  assert.equal(duplicateWhenFull.message, 'You already have an After lunch reading for this date.');
 });
 
 test('a reading can be edited without clashing with itself', async () => {
