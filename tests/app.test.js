@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const createApp = require('../src/app');
 
 async function request(prisma, path, options) {
-  const server = createApp({ prisma, corsOrigin: 'http://localhost:5173' }).listen(0);
+  const server = createApp({ prisma, corsOrigin: 'http://localhost:5173', jwtSecret: 's'.repeat(32) }).listen(0);
   try {
     const res = await fetch(`http://127.0.0.1:${server.address().port}${path}`, options);
     return { status: res.status, body: await res.json() };

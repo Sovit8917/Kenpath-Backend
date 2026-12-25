@@ -2,7 +2,7 @@
 
 Stack: React, Node.js + Express, PostgreSQL.
 
-## Setup (phases 1 and 2)
+## Setup (phases 1 to 3)
 
 Requires Node.js 20+ and PostgreSQL (or Docker).
 
@@ -38,4 +38,20 @@ Check: http://localhost:5000/api/health
 
 The unique index also covers per-user date-range queries, so no extra index is needed.
 
-Authentication, reading endpoints and reports are not built yet.
+## Authentication
+
+Set `JWT_SECRET` in `backend/.env` (32+ characters). Generate one with:
+
+```bash
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+```
+
+| Method | Path | Body / header | Success |
+|---|---|---|---|
+| POST | `/api/auth/register` | `name`, `email`, `password` (8+ characters) | 201 `{ token, user }` |
+| POST | `/api/auth/login` | `email`, `password` | 200 `{ token, user }` |
+| GET | `/api/auth/me` | `Authorization: Bearer <token>` | 200 `{ user }` |
+
+Errors look like `{ "error": { "message": "..." } }`. Passwords are stored only as bcrypt hashes. Tokens expire after one day; logout means the client discards the token.
+
+Reading endpoints and reports are not built yet.

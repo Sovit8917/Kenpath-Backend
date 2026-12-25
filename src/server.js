@@ -6,7 +6,12 @@ async function start() {
   const prisma = createPrisma(env.databaseUrl);
   await prisma.$connect(); // fail fast if the database is unreachable
 
-  const app = createApp({ prisma, corsOrigin: env.corsOrigin });
+  const app = createApp({
+    prisma,
+    corsOrigin: env.corsOrigin,
+    jwtSecret: env.jwtSecret,
+    jwtExpiresIn: env.jwtExpiresIn,
+  });
   const server = app.listen(env.port, (err) => {
     if (err) throw err;
     console.log(`API listening on port ${env.port}`);

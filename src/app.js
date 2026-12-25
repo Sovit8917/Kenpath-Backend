@@ -1,17 +1,19 @@
 const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
+const authRoutes = require('./routes/auth.routes');
 const healthRoutes = require('./routes/health.routes');
 const { notFound, errorHandler } = require('./middleware/errorHandler');
 
 // Dependencies are passed in so tests can run without a real database.
-function createApp({ prisma, corsOrigin }) {
+function createApp({ prisma, corsOrigin, jwtSecret, jwtExpiresIn = '1d' }) {
   const app = express();
   app.use(helmet());
   app.use(cors({ origin: corsOrigin }));
   app.use(express.json({ limit: '10kb' }));
 
   app.use('/api/health', healthRoutes(prisma));
+  app.use('/api/auth', authRoutes({ prisma, jwtSecret, jwtExpiresIn }));
 
   app.use(notFound);
   app.use(errorHandler);
