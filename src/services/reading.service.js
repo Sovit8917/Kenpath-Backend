@@ -1,14 +1,8 @@
 const AppError = require('../utils/AppError');
+const { toDate, toResponse } = require('../utils/readingMapper');
 const { SLOTS } = require('../validators/reading.validator');
 
 const MAX_PER_DAY = 4;
-const toDate = (day) => new Date(`${day}T00:00:00Z`);
-const toResponse = ({ id, date, slot, value }) => ({
-  id,
-  date: date.toISOString().slice(0, 10),
-  slot,
-  value,
-});
 const notFound = () => new AppError(404, 'Reading not found.');
 
 // Every query includes userId, so users can only reach their own readings.

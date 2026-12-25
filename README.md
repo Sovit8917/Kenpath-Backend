@@ -2,13 +2,13 @@
 
 Stack: React, Node.js + Express, PostgreSQL.
 
-## Setup (phases 1 to 4)
+## Setup (phases 1 to 5)
 
 Requires Node.js 20+ and PostgreSQL (or Docker).
 
 ```bash
-docker compose up -d        # optional, skip if PostgreSQL is already installed
-cd backend
+# Run these inside the backend folder
+docker compose -f ../docker-compose.yml up -d   # optional, skip if PostgreSQL is installed
 cp .env.example .env        # set DATABASE_URL if you use your own database
 npm ci
 npm test                    # no database needed
@@ -69,4 +69,14 @@ POST and PUT take `date`, `slot` (`MORNING_FASTING`, `AFTER_BREAKFAST`, `AFTER_L
 
 Assumptions: "today" is based on `APP_TIME_ZONE` (default `Asia/Kolkata`), and past readings can be edited or deleted. Another user's reading returns 404.
 
-Reports are not built yet.
+## Reports
+
+All need a token. `?date=YYYY-MM-DD` is optional and defaults to today.
+
+| Path (GET) | Period |
+|---|---|
+| `/api/reports/daily` | the selected date |
+| `/api/reports/month-to-date` | 1st of its month to the selected date |
+| `/api/reports/previous-month` | the whole calendar month before the selected date's month |
+
+Each returns `from`, `to`, `summary` (`highest`, `lowest`, `average` to one decimal, `count`) and `readings`. With no readings, `count` is 0, the other figures are `null` and a `message` is included.
