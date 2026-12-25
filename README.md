@@ -1,14 +1,14 @@
 # Sweety - Blood Glucose Tracker
 
-Stack: React, Node.js + Express, PostgreSQL.
+Backend API: Node.js, Express, Prisma, PostgreSQL.
 
-## Setup (phases 1 to 5)
+## Setup
 
 Requires Node.js 20+ and PostgreSQL (or Docker).
 
 ```bash
 # Run these inside the backend folder
-docker compose -f ../docker-compose.yml up -d   # optional, skip if PostgreSQL is installed
+docker compose up -d   # optional, skip if PostgreSQL is installed
 cp .env.example .env        # set DATABASE_URL if you use your own database
 npm ci
 npm test                    # no database needed
@@ -34,7 +34,7 @@ Check: http://localhost:5000/api/health
 | One reading per slot per day (so at most 4) | unique `(user_id, reading_date, slot)` |
 | Value from 40 to 600 | CHECK constraint (hand-written in the migration) |
 | Unique, lowercase email | unique index and CHECK constraint |
-| Date not in the future, friendly error messages | API (later phase) |
+| Date not in the future, friendly error messages | API |
 
 The unique index also covers per-user date-range queries, so no extra index is needed.
 

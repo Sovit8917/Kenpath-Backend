@@ -1,5 +1,5 @@
 const { Router } = require('express');
-const rateLimit = require('express-rate-limit');
+const { rateLimit } = require('express-rate-limit');
 const createAuthService = require('../services/auth.service');
 const createAuthController = require('../controllers/auth.controller');
 const validate = require('../middleware/validate');
