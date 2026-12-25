@@ -2,7 +2,7 @@
 
 Stack: React, Node.js + Express, PostgreSQL.
 
-## Setup (phases 1 to 3)
+## Setup (phases 1 to 4)
 
 Requires Node.js 20+ and PostgreSQL (or Docker).
 
@@ -54,4 +54,19 @@ node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 
 Errors look like `{ "error": { "message": "..." } }`. Passwords are stored only as bcrypt hashes. Tokens expire after one day; logout means the client discards the token.
 
-Reading endpoints and reports are not built yet.
+## Readings
+
+All routes need `Authorization: Bearer <token>`.
+
+| Method | Path | Success |
+|---|---|---|
+| GET | `/api/readings` (optional `?date=YYYY-MM-DD`) | 200 `{ readings }` |
+| POST | `/api/readings` | 201 `{ reading }` |
+| PUT | `/api/readings/:id` | 200 `{ reading }` |
+| DELETE | `/api/readings/:id` | 204 |
+
+POST and PUT take `date`, `slot` (`MORNING_FASTING`, `AFTER_BREAKFAST`, `AFTER_LUNCH`, `AFTER_DINNER`) and `value`.
+
+Assumptions: "today" is based on `APP_TIME_ZONE` (default `Asia/Kolkata`), and past readings can be edited or deleted. Another user's reading returns 404.
+
+Reports are not built yet.

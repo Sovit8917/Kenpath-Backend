@@ -20,5 +20,6 @@ module.exports = Object.freeze({
   databaseUrl: required('DATABASE_URL'),
   jwtSecret,
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '1d',
+  timeZone: process.env.APP_TIME_ZONE || 'Asia/Kolkata',
   corsOrigin: process.env.CORS_ORIGIN || 'http://localhost:5173',
 });

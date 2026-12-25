@@ -11,6 +11,7 @@ async function start() {
     corsOrigin: env.corsOrigin,
     jwtSecret: env.jwtSecret,
     jwtExpiresIn: env.jwtExpiresIn,
+    timeZone: env.timeZone,
   });
   const server = app.listen(env.port, (err) => {
     if (err) throw err;
