@@ -1,18 +1,18 @@
 const env = require('./config/env');
-const { createPool } = require('./config/db');
+const { createPrisma } = require('./config/db');
 const createApp = require('./app');
 
 async function start() {
-  const pool = createPool(env.databaseUrl);
-  await pool.query('SELECT 1'); // fail fast if the database is unreachable
+  const prisma = createPrisma(env.databaseUrl);
+  await prisma.$connect(); // fail fast if the database is unreachable
 
-  const app = createApp({ pool, corsOrigin: env.corsOrigin });
+  const app = createApp({ prisma, corsOrigin: env.corsOrigin });
   const server = app.listen(env.port, (err) => {
     if (err) throw err;
     console.log(`API listening on port ${env.port}`);
   });
 
-  const shutdown = () => server.close(() => pool.end().then(() => process.exit(0)));
+  const shutdown = () => server.close(() => prisma.$disconnect().then(() => process.exit(0)));
   process.once('SIGINT', shutdown);
   process.once('SIGTERM', shutdown);
 }

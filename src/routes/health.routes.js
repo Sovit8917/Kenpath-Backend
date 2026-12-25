@@ -1,11 +1,11 @@
 const { Router } = require('express');
 
-function healthRoutes(pool) {
+function healthRoutes(prisma) {
   const router = Router();
 
   router.get('/', async (req, res) => {
     try {
-      await pool.query('SELECT 1');
+      await prisma.$queryRaw`SELECT 1`;
       res.json({ status: 'ok', database: 'connected' });
     } catch (err) {
       console.error('Health check failed:', err.message);

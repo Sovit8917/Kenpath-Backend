@@ -2,8 +2,8 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const createApp = require('../src/app');
 
-async function request(pool, path, options) {
-  const server = createApp({ pool, corsOrigin: 'http://localhost:5173' }).listen(0);
+async function request(prisma, path, options) {
+  const server = createApp({ prisma, corsOrigin: 'http://localhost:5173' }).listen(0);
   try {
     const res = await fetch(`http://127.0.0.1:${server.address().port}${path}`, options);
     return { status: res.status, body: await res.json() };
@@ -12,8 +12,8 @@ async function request(pool, path, options) {
   }
 }
 
-const up = { query: async () => ({}) };
-const down = { query: async () => { throw new Error('down'); } };
+const up = { $queryRaw: async () => ({}) };
+const down = { $queryRaw: async () => { throw new Error('down'); } };
 
 test('health reports a connected database', async () => {
   const res = await request(up, '/api/health');

@@ -1,0 +1,45 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum TimeSlot {
+  MORNING_FASTING
+  AFTER_BREAKFAST
+  AFTER_LUNCH
+  AFTER_DINNER
+
+  @@map("time_slot")
+}
+
+model User {
+  id           Int              @id @default(autoincrement())
+  name         String           @db.VarChar(100)
+  email        String           @unique @db.VarChar(255)
+  passwordHash String           @map("password_hash") @db.VarChar(100)
+  createdAt    DateTime         @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt    DateTime         @updatedAt @map("updated_at") @db.Timestamptz(3)
+  readings     GlucoseReading[]
+
+  @@map("users")
+}
+
+model GlucoseReading {
+  id        Int      @id @default(autoincrement())
+  userId    Int      @map("user_id")
+  date      DateTime @map("reading_date") @db.Date
+  slot      TimeSlot
+  value     Int      @db.SmallInt // mg/dL
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // One reading per slot per day, so at most four a day.
+  // Its index also serves per-user date-range queries.
+  @@unique([userId, date, slot])
+  @@map("glucose_readings")
+}
